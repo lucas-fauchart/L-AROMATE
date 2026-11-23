@@ -22,7 +22,7 @@ const categoriesGauche = [
 ]
 
 const categoriesDroite = [
-    { label: "Les Aromates", href: "/les-aromates" },
+    { label: "Nos Aromates", href: "/nos-aromates" },
     { label: "Réservation", href:"/contact" },
     { label: "Nous contacter", href:"/nous-contacter" },
 ]
@@ -31,7 +31,7 @@ const categories = [
     { label: "Accueil", href: "/" },
     { label: "La Carte", href:"/la-carte" },
     { label: "Notre Histoire", href:"/notre-histoire" },
-    { label: "Les Aromates", href: "/les-aromates" },
+    { label: "Nos Aromates", href: "/nos-aromates" },
     { label: "Réservation", href:"/reservation" },
     { label: "Nous contacter", href:"/nous-contacter" },
 ]
@@ -115,10 +115,10 @@ export function BarreNavigation(){
             </AlertDialog>
             */}
 
-            <div className="container mx-auto flex h-16 items-center justify-between md:justify-center px-4 md:gap-14 lg:gap-28">
+            <div className="container mx-auto flex md:grid md:grid-cols-[1fr_auto_1fr] h-16 items-center justify-between md:justify-normal px-4">
 
                 {/* Navigation PC */}
-                <NavigationMenu className="hidden md:flex">
+                <NavigationMenu className="hidden md:flex justify-self-end mr-6 lg:mr-10">
                     <NavigationMenuList className="md:gap-2 lg:gap-6">
                         {categoriesGauche.map((uneCategorieGauche, index) => (
                             <motion.div key={uneCategorieGauche.label} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: index * 0.1, ease: "easeOut"}}> 
@@ -136,11 +136,11 @@ export function BarreNavigation(){
                 </NavigationMenu>
 
                 {/* Logo */}
-                <Link href="/" className="flex items-center shrink-0">
+                <Link href="/" className="flex items-center justify-self-center shrink-0">
                     <Image src="/images/logo/logo_blanc_aromate.png" alt="Logo du restaurent L'Aromate." width={224} height={405} priority className="h-12 w-auto object-contain"/>
                 </Link>
 
-                <NavigationMenu className="hidden md:flex">
+                <NavigationMenu className="hidden md:flex justify-self-start ml-6 lg:ml-10">
                     <NavigationMenuList className="md:gap-2 lg:gap-6">
                         {categoriesDroite.map((uneCategorieDroite, index) => (
                             <motion.div key={uneCategorieDroite.label} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: index * 0.1, ease: "easeOut"}}> 

@@ -1,7 +1,7 @@
 "use client"
 
 //Importation
-import { Contact } from "@/components/section/contact"
+import { Contact } from "@/components/section/reservation"
 import { motion } from "framer-motion"
 
 //Composant
