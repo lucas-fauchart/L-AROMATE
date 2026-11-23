@@ -257,7 +257,7 @@ export default function LaCartePage() {
                     </div>
 
                     <div>
-                        <p className="text-base text-justify sm:text-lg text-muted-foreground leading-relaxed">
+                        <p className="text-base text-center sm:text-lg text-muted-foreground leading-relaxed">
                             Une cuisine de saison entièrement faite maison, où chaque entrée, plat et dessert est imaginé pour révéler la fraicheur et le caractère de nos plantes aromatiques.
                         </p>
                     </div>
