@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Mail, Phone, MapPin, Send, CheckCircle, Calendar1Icon, BookAIcon, CalendarDays } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Separateur } from "../custom/separateur"
+import { format, parse } from "date-fns"
 
 const typesReservation = [
     { label: "individuel" },
@@ -32,8 +33,19 @@ const horairesFinSemaine = {
     soir: ["18:00", "18:15", "18:30", "18:45", "19:00", "19:15", "19:30", "19:45", "20:00", "20:15", "20:30", "20:45", "21:00", "21:15", "21:30", "21:45", "22:00", "22:15", "22:30", "22:45", "23:00", "23:15", "23:30", "23:45", "00:00", "00:15", "00:30", "00:45", "01:00"]
 }
 
+function getGrilleHoraires(dateReservation: Date){
+    const jour = dateReservation ? dateReservation.getDay() : null
+    const estFinSemaine = jour === 5 || jour === 6
+    return estFinSemaine ? horairesFinSemaine : horairesSemaine
+}
+
+interface CreneauxOccupe {
+    dateReservation: string,
+    creneau: string
+}
+
 //Composant
-export function Contact(){
+export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: CreneauxOccupe[] }) {
 
     //Varible
     const [estEnvoye, setEstEnvoye] = useState(false)
@@ -45,6 +57,9 @@ export function Contact(){
     const [personnes, setPersonnes] = useState("")
     const [aujourdhui, setAujourdhui] = useState<Date | undefined>(undefined)
 
+    const heureFinale = heureReservationMidi || heureReservationSoir
+    const serviceFinal = heureReservationMidi ? "Midi" : "Soir"
+
     //Lancement au chargement du composant
     useEffect(() => {
         const maintenant = new Date()
@@ -52,9 +67,12 @@ export function Contact(){
         setAujourdhui(maintenant)
     }, [])
 
-    const jour = dateReservation ? dateReservation.getDay() : null
-    const estVendrediSamedi = jour === 5 || jour === 6
-    const horairesDisponibles = estVendrediSamedi ? horairesFinSemaine : horairesSemaine
+    const dateFormatee = dateReservation ? format(dateReservation, "dd/MM/yyyy") : ""
+    const heuresPrisesJour = creneauxOccupes
+        .filter((uneRservation) => uneRservation.dateReservation === dateFormatee)
+        .map((uneReservation) => uneReservation.creneau)
+
+    const horairesDisponibles = dateReservation ? getGrilleHoraires(dateReservation) : horairesSemaine
 
     //Handle pour le changement de la date de réservation
     const handleChangeDateReservation = (nouvelleDate: Date | undefined) => {
@@ -98,7 +116,7 @@ export function Contact(){
                         Réservation
                     </h1>
 
-                    <Separateur className="bg-secondary mx-auto w-3/10 md:w-2/8"/>
+                    <Separateur className="bg-primary mx-auto w-3/10 md:w-2/8"/>
 
                     </div>
                     
@@ -182,11 +200,14 @@ export function Contact(){
                                                 <SelectValue placeholder={"Créneau du midi"}/>
                                             </SelectTrigger>
                                             <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">                  
-                                                {horairesDisponibles.midi.map((uneHoraire) => (
-                                                    <SelectItem key={uneHoraire} value={uneHoraire}>
-                                                        {uneHoraire}
-                                                    </SelectItem>
-                                                ))}            
+                                                {horairesDisponibles.midi.map((uneHoraire) => {
+                                                    const estPrise = heuresPrisesJour.includes(uneHoraire)
+                                                    return(
+                                                        <SelectItem key={uneHoraire} value={uneHoraire} disabled={estPrise} className="pointer-cursor disabled:opacity-40">
+                                                            {uneHoraire}
+                                                        </SelectItem>
+                                                    )
+                                                })}            
                                             </SelectContent>
                                         </Select>                                  
                                     </div>     
@@ -199,11 +220,14 @@ export function Contact(){
                                                 <SelectValue placeholder={"Créneau du soir"}/>
                                             </SelectTrigger>
                                             <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">   
-                                                {horairesDisponibles.soir.map((uneHoraire) => (
-                                                    <SelectItem key={uneHoraire} value={uneHoraire}>
-                                                        {uneHoraire}
-                                                    </SelectItem>
-                                                ))}            
+                                                {horairesDisponibles.soir.map((uneHoraire) => {
+                                                    const estPrise = heuresPrisesJour.includes(uneHoraire)
+                                                    return(
+                                                        <SelectItem key={uneHoraire} value={uneHoraire} disabled={estPrise} className="pointer-cursor disabled:opacity-40">
+                                                            {uneHoraire}
+                                                        </SelectItem>
+                                                    )
+                                                })}            
                                             </SelectContent>
                                         </Select>                                  
                                     </div>

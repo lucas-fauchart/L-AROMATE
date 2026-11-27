@@ -23,7 +23,7 @@ const categoriesGauche = [
 
 const categoriesDroite = [
     { label: "Nos Aromates", href: "/nos-aromates" },
-    { label: "Réservation", href:"/contact" },
+    { label: "Réservation", href:"/reservation" },
     { label: "Nous contacter", href:"/nous-contacter" },
 ]
 
@@ -80,14 +80,10 @@ export function BarreNavigation(){
         return () => clearTimeout(minuteur)
     }, [])
 
-    const handleRedirectionDevis = () => {
-        router.push("/contact")
-    }
-
     return(
         <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }} className="sticky top-0 z-50 w-full border-b bg-background">
 
-            {/*Boite de dialog
+            {/*Boite de dialog*/}
             <AlertDialog open={alerteOuverte} onOpenChange={setAlerteOuverte}>
                 <AnimatePresence>
                     {alerteOuverte && estSurPageAccueil && (
@@ -113,7 +109,6 @@ export function BarreNavigation(){
                     )}
                 </AnimatePresence>
             </AlertDialog>
-            */}
 
             <div className="container mx-auto flex md:grid md:grid-cols-[1fr_auto_1fr] h-16 items-center justify-between md:justify-normal px-4">
 

@@ -40,7 +40,7 @@ export default function LesAromatesPage() {
                                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
                                     Nos Aromates
                                 </h1>
-                                <Separateur className="bg-secondary md:mx-0 w-5/8 md:w-4/8"/>
+                                <Separateur className="bg-primary md:mx-0 w-5/8 md:w-4/8"/>
                             </div>
 
                             <div className="space-y-2 md:text-left">

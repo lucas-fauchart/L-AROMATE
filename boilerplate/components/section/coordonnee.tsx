@@ -64,7 +64,7 @@ export function Coordonnee() {
                             Nous contacter
                         </h1>
                     
-                        <Separateur className="bg-secondary w-5/10 md:w-4/14"/>
+                        <Separateur className="bg-primary w-5/10 md:w-4/14"/>
                     </div>
 
                     {/* Description */}

@@ -64,7 +64,7 @@ export function CarrouselAromate() {
                     <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
                         Notre sélection
                     </h2>
-                    <Separateur className="bg-secondary w-4/10 md:w-2/14"/>
+                    <Separateur className="bg-primary w-4/10 md:w-2/14"/>
                 </motion.div>
 
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: "easeOut" }}>

@@ -42,7 +42,7 @@ export function PlatDuJour() {
                             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
                                 Le Plat du Jour
                             </h2>
-                            <Separateur className="bg-secondary w-38"/>
+                            <Separateur className="bg-primary w-38"/>
                         </div>
 
                         <div className="space-y-2">
@@ -53,7 +53,7 @@ export function PlatDuJour() {
                                 Poulet relevé au piment de Cayenne, servi avec un riz blanc délicat, rehaussé de ciboulette fraîche et d’une touche de poivre pour un équilibre simple et intense.
                             </p>
                         </div>
-                        <Separateur className="bg-secondary w-full h-0.5"/>
+                        <Separateur className="bg-primary w-full h-0.5"/>
 
                         <div className="flex items-center justify-between ">
                             <div>
@@ -66,7 +66,7 @@ export function PlatDuJour() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 px-8 md:px-0">
-                            <Button size="lg" className="gap-2 h-12 px-24 text-base bg-secondary text-background group/btn relative overflow-hidden transition-all duration-300 hover:bg-background/90 active:scale-95">
+                            <Button size="lg" className="gap-2 h-12 px-24 text-base bg-primary text-background group/btn relative overflow-hidden transition-all duration-300 hover:bg-background/90 active:scale-95">
                                 Voir la carte
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"/>
                             </Button>
