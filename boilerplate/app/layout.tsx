@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={cn("h-full", "antialiased", fontSans.variable, fontSerif.variable, "font-sans", fontMono.variable)}>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        
           <BarreNavigation/>
           <main>
             {children} 
@@ -43,7 +43,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ApparitionFonduHautProps>
             <PiedPage/>
           </ApparitionFonduHautProps> 
-        </ThemeProvider>
       </body>
     </html>
   );

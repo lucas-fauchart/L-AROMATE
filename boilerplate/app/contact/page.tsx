@@ -1,3 +1,4 @@
+/*
 "use client"
 
 //Importation
@@ -14,3 +15,4 @@ export default function ContactPage() {
         </div>
     )
 }
+*/

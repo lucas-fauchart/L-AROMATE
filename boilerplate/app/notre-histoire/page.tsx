@@ -60,7 +60,7 @@ export default function LaCartePage() {
                                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
                                     Notre histoire
                                 </h1>
-                                <Separateur className="bg-secondary md:mx-0 w-5/8 md:w-4/8"/>
+                                <Separateur className="bg-primary md:mx-0 w-5/8 md:w-4/8"/>
                             </div>
 
                             <div className="space-y-2 md:text-left">
@@ -110,7 +110,7 @@ export default function LaCartePage() {
                             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
                                 L'équipe de L'Aromate
                             </h2>
-                            <Separateur className="bg-secondary mx-auto w-5/8 md:w-4/8"/>
+                            <Separateur className="bg-primary mx-auto w-5/8 md:w-4/8"/>
                         </div>
 
                         <div className="space-y-2 md:text-left">

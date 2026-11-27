@@ -252,7 +252,7 @@ export default function LaCartePage() {
                         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
                             La Carte
                         </h1>
-                        <Separateur className="bg-secondary w-7/10 md:w-5/8"/>
+                        <Separateur className="bg-primary w-7/10 md:w-5/8"/>
 
                     </div>
 
@@ -293,7 +293,7 @@ export default function LaCartePage() {
                                     {unPlat.description}
                                 </p>
 
-                                <div className="pt-2 border-t border-border/60">
+                                <div className="pt-2 border-t border-primary/60">
                                     <span className="text-lg font-extrabold text-foreground">
                                         {unPlat.prix}
                                     </span>
