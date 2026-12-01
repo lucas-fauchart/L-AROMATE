@@ -4,15 +4,18 @@
 import React, { useEffect, useState } from "react"
 import { format, parse } from "date-fns"
 import { fr } from "date-fns/locale"
-import { Calendar as CalendarIcon, Clock, Users, Phone, Mail, Check, Trash2, RotateCcw, Sparkles, ConciergeBell, LayoutDashboard, Cross, X, ShieldAlert } from "lucide-react"
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import { AnimatePresence, motion } from "framer-motion"
+import { Calendar as CalendarIcon, Clock, Users, Phone, Mail, Check, Sparkles, LayoutDashboard, X, ShieldAlert } from "lucide-react"
+
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "../ui/scroll-area"
-import { AnimatePresence, motion } from "framer-motion"
-import { Separateur } from "../custom/separateur"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { Separateur } from "@/components/custom/separateur"
+import { Section } from "@/components/custom/section"
 
+//Props
 interface Reservation {
     id: string
     nom: string
@@ -29,7 +32,7 @@ interface Reservation {
 }
 
 //Composant
-export function DashboardAdmin({ reservations }: { reservations: Reservation[] }) {
+export function AdministrationReservation({ reservations }: { reservations: Reservation[] }) {
 
     //Variable
     const [alerteOuverte, setAlerteOuverte] = useState(false)
@@ -75,6 +78,7 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
           .filter((uneDate) => uneDate < aujourdhui)
     : []
 
+    //Modificateur de statut
     const statutReel = (uneReservation: Reservation) => {
         const dateReservation = parse(uneReservation.dateReservation, "dd/MM/yyyy", new Date())
         if( aujourdhui && dateReservation < aujourdhui && uneReservation.statut !== "Annulée") {
@@ -83,21 +87,28 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
         return uneReservation.statut
     } 
 
+    //Formate une date
     const dateFormatee = dateSelectionnee ? format(dateSelectionnee, "dd/MM/yyyy") : null
 
+    //Filtre des réservations
     const reservationFiltrees = dateFormatee ? reservationLocal.filter((uneReservation) => {
         const matchDate = dateFormatee ? uneReservation.dateReservation === dateFormatee : true
         const matchService = filtreService === "Tout" ? true : uneReservation.service === filtreService
         return matchDate && matchService
     }) : []
 
+    //Ne prends pas en compte les réservations annuler
     const reservationsActives = reservationFiltrees.filter(
         (uneReservation) => statutReel(uneReservation) !== "annulee"
     )
 
+    //Total des réservations
     const totalReservations = reservationsActives.length
+    //Nombre de personne sur la journée
     const totalNombrePersonne = reservationsActives.reduce((total, uneReservation) => total + uneReservation.nombrePersonnes, 0)
+    //Nombre du service du midi
     const nombreServiceMidi = reservationsActives.filter((uneReservation) => uneReservation.service === "Midi").length
+    //Nombre du service du soir
     const nombreServiceSoir = reservationsActives.filter((uneReservation) => uneReservation.service === "Soir").length
 
     //Handle pour confirmer une réservation
@@ -119,7 +130,7 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
     }
 
     return(
-        <section className="px-6 sm:px-8 lg:px-24 bg-background">
+        <Section>
             {/*Boite de dialog*/}
             <AlertDialog open={alerteOuverte} onOpenChange={setAlerteOuverte}>
                 <AnimatePresence>
@@ -164,7 +175,8 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
 
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
+                
+                {/* Calendrier */}
                 <motion.div key={estPc ? "calendrier-pc" : "calendrier-mobile"} initial={ estPc ? { opacity: 0, x: -20} : { opacity: 0, y: 20 }} animate={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="lg:col-span-4 bg-card flex flex-col items-center justify-center py-4 sm:py-8 md:py-4 min-[500px]:mx-20 sm:mx-2 md:mx-12 lg:mx-0 rounded-3xl border border-border shadow-sm space-y-4">
                     <div className="flex flex-col items-center justify-center space-y-2 pt-4">
                         <h2 className="font-bold text-lg text-foreground">
@@ -194,6 +206,7 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
                 </motion.div>
 
                 <div className="lg:col-span-8 min-h-0 space-y-6">
+                    {/* Filtre */}
                     <motion.div key={estPc ? "filtre-pc" : "filtre-mobile"} initial={ estPc ? { opacity: 0, y: -20} : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="p-4 sm:p-5 rounded-2xl bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h2 className="text-lg font-extrabold text-foreground">
@@ -214,6 +227,7 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
                         </div>
                     </motion.div>
 
+                    {/* Liste des carte de reservations clients */}
                     {reservationFiltrees.length === 0 ? (
                         <motion.div key={estPc ? "liste-pc" : "liste-mobile"} initial={ estPc ? { opacity: 0, y: -20} : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="p-12 rounded-3xl bg-card border border-border text-center text-muted-foreground">
                            Aucune réservation ne correspond à vos critères. Sélectionnez une autre date ou modifier les filtres que vous avez selectionné.
@@ -292,7 +306,7 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
                                                     </p>
                                                 )}
 
-                                                
+                                                {/* Bouton des carte de réservations */}
                                                 {statutAffiche === "en_attente" && (
                                                     
                                                     <div className="flex flex-col justify-center items-center md:flex-row md:justify-end justify-end gap-2 pt-3">
@@ -328,8 +342,6 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
                                                         </Button>      
                                                     </div>
                                                 )}  
-
-
                                             </div>
                                         </motion.div>              
                                     )
@@ -340,6 +352,7 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
                 </div>
             </div>
 
+            {/* Cartes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-10">
                 <motion.div key={estPc ? "carte1-pc" : "carte1-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
                     <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
@@ -370,6 +383,6 @@ export function DashboardAdmin({ reservations }: { reservations: Reservation[] }
                     <p className="text-3xl font-extrabold text-foreground mt-1">{nombreServiceSoir}</p>
                 </motion.div>
             </div>
-        </section>
+        </Section>   
     )
 }

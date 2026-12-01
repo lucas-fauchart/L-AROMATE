@@ -3,13 +3,13 @@
 //Importation
 import React, { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowRight, Flame, Sparkles, Utensils } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+
 import { Separateur } from "../custom/separateur"
-import { Button } from "@/components/ui/button"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { Card, CardContent } from "../ui/card"
+import { Section } from "../custom/section"
 
+//Données
 const familleSaveurAromate = [
     {
         nom: "Famille Herbacée",
@@ -46,20 +46,9 @@ const familleSaveurAromate = [
 //Composant
 export function CarrouselAromate() {
 
-    //Variable
-    const [estPc, setEstPC] = useState(false)
-    
-    //Lancement au chargement du composant
-    useEffect(() => {
-        const verificationEcran = () => setEstPC(window.innerWidth >= 768)
-        verificationEcran()
-        window.addEventListener("resize", verificationEcran)
-        return () => window.removeEventListener("resize", verificationEcran)
-    })
-
     return(
-        <section className="w-full py-12 md:py:24 bg-muted/50 border-t border-border ">
-            <div className="container mx-auto px-4 max-w-6xl space-y-8">
+        <Section sectionClassName="bg-muted/50 border-t border-border" containerClassName="space-y-6 md:space-y-8">
+                {/* Titre */}
                 <motion.div initial={{ opacity: 0, y: -20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }} className="space-y-2 flex flex-col items-center">
                     <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
                         Notre sélection
@@ -67,6 +56,7 @@ export function CarrouselAromate() {
                     <Separateur className="bg-primary w-4/10 md:w-2/14"/>
                 </motion.div>
 
+                {/* Carrousel */}
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: "easeOut" }}>
                     <Carousel opts={{ align: "start", loop: true }} className="w-full">
                         <CarouselContent className="-ml-4">
@@ -99,7 +89,8 @@ export function CarrouselAromate() {
                                 </CarouselItem>
                             ))}
                         </CarouselContent>
-
+                        
+                        {/* Bouton carrousel */}
                         <div className="hidden md:flex items-center justify-between gap-6 pt-4 mx-4">
                             <CarouselPrevious className="static translate-y-0 active:scale-95"/>
                             <Separateur className="w-full h-0.5 border-dashed bg-muted"/>
@@ -108,12 +99,12 @@ export function CarrouselAromate() {
                     </Carousel>
                 </motion.div>
 
+                {/* Description */}
                 <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }} className="space-y-2 md:text-left">
                     <p className="text-center text-base sm:text-lg text-foreground/60 leading-relaxed md:px-12">
                         Une exploration des aromates essentiels de la cuisine, ou chaque herbe dévoile ses arôme uniques pour enrichir et sublimer l’expérience culinaire.
                     </p>
-                </motion.div>
-            </div>
-        </section>
+                </motion.div>    
+        </Section>
     )
 }
