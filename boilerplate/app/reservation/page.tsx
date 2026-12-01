@@ -1,9 +1,9 @@
 //Importation
-import { Reservation } from "@/components/section/reservation"
-import { motion } from "framer-motion"
 import { prisma } from "@/lib/prisma"
 import { Suspense } from "react"
 import { Utensils } from "lucide-react"
+
+import { Reservation } from "@/components/section/reservation"
 
 async function ContenuReservations() {
 
@@ -33,7 +33,7 @@ function ChargementFormulaireReservation() {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-64px)] p-4">
         <div className="w-full max-w-md p-8 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-sm text-center space-y-5">
-            {/* Icône centrale avec halo doux */}
+            
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary animate-pulse">
                 <Utensils className="h-6 w-6" />
             </div>
@@ -47,7 +47,6 @@ function ChargementFormulaireReservation() {
                 </p>
             </div>
 
-            {/* Fine barre de chargement fluide */}
             <div className="w-40 h-1 mx-auto bg-muted rounded-full overflow-hidden">
                 <div className="h-full w-1/2 bg-primary rounded-full animate-[pulse_1.2s_ease-in-out_infinite]" />
             </div>

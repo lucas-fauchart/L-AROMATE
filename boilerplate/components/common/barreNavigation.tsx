@@ -3,30 +3,32 @@
 //Importation
 import Link from "next/link"
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import React, { useEffect, useState } from "react"
-import { ArrowRight, Menu, ShieldAlert } from "lucide-react"
+import { Menu, ShieldAlert } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { Separateur } from "@/components/custom/separateur";
 import { FaInstagram, FaLinkedin, FaFacebook, FaYoutube, FaTiktok } from "react-icons/fa";
 
-//Liste des catégories
+//Liste des catégories de gauche
 const categoriesGauche = [
     { label: "Accueil", href: "/" },
     { label: "La Carte", href:"/la-carte" },
     { label: "Notre Histoire", href:"/notre-histoire" },
 ]
 
+//Liste des catégories de droite
 const categoriesDroite = [
     { label: "Nos Aromates", href: "/nos-aromates" },
     { label: "Réservation", href:"/reservation" },
     { label: "Nous contacter", href:"/nous-contacter" },
 ]
 
+//Liste des catégories
 const categories = [
     { label: "Accueil", href: "/" },
     { label: "La Carte", href:"/la-carte" },
@@ -36,6 +38,7 @@ const categories = [
     { label: "Nous contacter", href:"/nous-contacter" },
 ]
 
+//Réseaux sociaux
 const reseauxSociaux = [ 
     {
         nom: "Instagram",
@@ -66,12 +69,13 @@ const reseauxSociaux = [
 
 //Composant
 export function BarreNavigation(){
+
     //Variable
     const [alerteOuverte, setAlerteOuverte] = useState(false)
     const pathname = usePathname()
     const estSurPageAccueil = pathname === "/"
-    const router = useRouter()
 
+    //Lancement au chargement du composant
     useEffect(() => {
         const minuteur = setTimeout(() => {
             setAlerteOuverte(true)

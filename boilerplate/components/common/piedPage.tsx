@@ -3,12 +3,10 @@
 //Importation
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog"
 import { FaInstagram, FaLinkedin, FaFacebook, FaYoutube, FaTiktok } from "react-icons/fa";
-import { Button } from "../ui/button";
-import { Mail, MapPin, Moon, Phone, Sun } from "lucide-react";
+
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog"
 
 //Configaration du pied de page
 const configurationPiedPage = {
@@ -80,18 +78,13 @@ const configurationPiedPage = {
 
 //Composant
 export function PiedPage() {
+    
     //Variable
     const [anneeActuelle, setAnneeActuelle] = useState<number | null>(null);
     const pathname = usePathname()
     const estSurPageAdmin = pathname === "/admin"
-    const { theme, setTheme } = useTheme()
-    const [estMonte, setEstMonte] = useState(false);
 
     //Chargement au lancement du composant
-    useEffect(() => {
-        setEstMonte(true);
-    }, []);
-
     useEffect(() => {
         setAnneeActuelle(new Date().getFullYear());
     }, []);
@@ -174,6 +167,7 @@ export function PiedPage() {
                             </ul>
                         </div>
 
+                        {/* Lien de contact */}
                         <div>
                             <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Contact</h3>
                             <ul className="space-y-3 text-sm text-mded-foreground">

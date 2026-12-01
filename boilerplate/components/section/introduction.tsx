@@ -2,12 +2,13 @@
  
 //Importation
 import { useRouter } from "next/navigation"
+import { Sparkles } from "lucide-react"
+import { motion } from "framer-motion"
+
 import { Button } from "@/components/ui/button"
 import { ScrollRotation } from "@/components/motion/scrollRotation"
-import { FlottementItem } from "@/components/motion/flottementItem"
-import { ArrowRight, Sparkles } from "lucide-react"
-import { motion } from "framer-motion"
-import { Separateur } from "../custom/separateur"
+import { Separateur } from "@/components/custom/separateur"
+import { Section } from "@/components/custom/section"
 
 //Composant
 export function Introduction() {
@@ -21,10 +22,10 @@ export function Introduction() {
     }
 
     return(
-        <section className="relative min-h-[calc(100vh-64px)] w-full flex flex-col md:gap-8 lg:gap-16 md:flex-row items-center justify-center px-6 md:px-10 py-16 overflow-hidden bg-backgound">
+        <Section sectionClassName="min-h-[calc(100vh-64px)] py-16 overflow-hidden bg-background flex items-center" containerClassName="flex flex-col md:flex-row items-center justify-center md:gap-8 lg:gap-16">
            
             {/*Côté gauche*/}
-            <div className="flex flex-col space-y-8 max-w-xl text-center md:text-left z-10">
+            <div className="flex flex-col space-y-8 text-center md:text-left z-10">
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{duration: 0.4, delay: 0.2, ease: "easeOut" }} className="inline-flex items-center mx-auto md:mx-0 w-fit gap-2 px-3 py-1 rounded-full border bg-background/50 text-xs font-medium text-muted-foreground shadow-sm">
                     <Sparkles className="w-3.5 h-3.5 text-primary"/>
                     <span>Nouveau plat du jour disponible</span>
@@ -65,21 +66,7 @@ export function Introduction() {
                         className="w-full h-wull object-contain drop-shadow-[0_0_35px_rgba(59, 130, 246, 0.3)] hover:scale-1.05"
                     />
                 </ScrollRotation>
-                
-                {/*
-                <FlottementItem duree={2.6} delai={0.16} yOffset={14} className="hidden md:flex absolute bottom-16 left-12 w-12 h-12 bg-background rounded-xl flex items-center justify-center border shadow-sm z-0 text-lg">
-                    <img 
-                        src="/images/addition.png" 
-                        alt="Signe addition noir de mathématique." 
-                        className="w-full h-wull object-contain drop-shadow-md rotate-[15deg] block dark:hidden"
-                    />
-                    <img 
-                        src="/images/addition-blanc.png" 
-                        alt="BSigne addition noir de mathématique." 
-                        className="w-full h-wull object-contain drop-shadow-md rotate-[15deg] hidden dark:block"
-                    />
-                </FlottementItem> */}
             </motion.div>
-        </section>
+        </Section>
     )
 }
