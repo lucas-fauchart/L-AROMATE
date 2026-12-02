@@ -1,7 +1,7 @@
 "use client";
 
 //Importation
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 import { Section } from "@/components/custom/section";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -291,43 +291,45 @@ export function NosPlats() {
       </motion.div>
 
       {/* Carte */}
-      <motion.div key={categorieActive} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
-        {platsAffiches.map((unPlat, index) => (
-          <motion.article key={unPlat.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.4), ease: "easeOut" }} className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4 hover:border-primary/40 transition-colors">
+      <AnimatePresence mode="wait">
+        <motion.div key={categorieActive} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: 0.25, ease: "easeInOut" }} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
+            {platsAffiches.map((unPlat, index) => (
+            <motion.article key={unPlat.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.4), ease: "easeOut" }} className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4 hover:border-primary/40 transition-colors">
 
-            {/* Titre */}
-            <div className="space-y-1">
-              <h2 className="text-xl font-bold text-foreground">
-                {unPlat.titre}
-              </h2>
-              <span className="inline-block text-xs font-bold text-primary uppercase tracking-wider">
-                {unPlat.aromate}
-              </span>
-            </div>
+                {/* Titre */}
+                <div className="space-y-1">
+                <h2 className="text-xl font-bold text-foreground">
+                    {unPlat.titre}
+                </h2>
+                <span className="inline-block text-xs font-bold text-primary uppercase tracking-wider">
+                    {unPlat.aromate}
+                </span>
+                </div>
 
-            {/* Description */}
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {unPlat.description}
-            </p>
+                {/* Description */}
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                {unPlat.description}
+                </p>
 
-            {/* Prix */}
-            <div className="pt-2 border-t border-primary/60">
-              <span className="text-lg font-extrabold text-foreground">
-                {unPlat.prix}
-              </span>
-            </div>
+                {/* Prix */}
+                <div className="pt-2 border-t border-primary/60">
+                <span className="text-lg font-extrabold text-foreground">
+                    {unPlat.prix}
+                </span>
+                </div>
 
-            {/* Image */}
-            {unPlat.image && (
-                <div className="pt-2">
-                    <motion.div whileTap={{ scale: 1.05 }} className="relative w-full h-70 sm:h-110 rounded-xl overflow-hidden border border-border">
-                        <Image src={unPlat.image} alt={unPlat.alt} fill className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
-                    </motion.div> 
-                </div> 
-            )}
-          </motion.article>
-        ))}
-      </motion.div>
+                {/* Image */}
+                {unPlat.image && (
+                    <div className="pt-2">
+                        <motion.div whileTap={{ scale: 1.05 }} className="relative w-full h-70 sm:h-110 rounded-xl overflow-hidden border border-border">
+                            <Image src={unPlat.image} alt={unPlat.alt} fill className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+                        </motion.div> 
+                    </div> 
+                )}
+            </motion.article>
+            ))}
+        </motion.div>
+      </AnimatePresence>
     </Section>
   );
 }

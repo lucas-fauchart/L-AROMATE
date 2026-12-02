@@ -256,8 +256,8 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                                         </Button>
                                     </PopoverTrigger>
 
-                                    <PopoverContent className="w-auto p-0 rounded-xl shadow-md" align="start">
-                                        <Calendar mode="single" selected={dateReservation} onSelect={handleChangeDateReservation} captionLayout="dropdown" startMonth={aujourdhui} endMonth={aujourdhui ? new Date(aujourdhui.getFullYear() + 2, 11) : undefined}   disabled={aujourdhui ? [{ before: aujourdhui }, { dayOfWeek: [0] }] : [{ dayOfWeek: [0] }]} required/>
+                                    <PopoverContent className="w-auto p-0 rounded-xl shadow-md bg-background" align="start">
+                                        <Calendar className="border border-border rounded-xl" mode="single" selected={dateReservation} onSelect={handleChangeDateReservation} captionLayout="dropdown" startMonth={aujourdhui} endMonth={aujourdhui ? new Date(aujourdhui.getFullYear() + 2, 11) : undefined}   disabled={aujourdhui ? [{ before: aujourdhui }, { dayOfWeek: [0] }] : [{ dayOfWeek: [0] }]} required/>
                                     </PopoverContent>
                                 </Popover>
                             </div> 
@@ -267,7 +267,7 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                                 <div className="space-y-1.5 flex-1">
                                     <label htmlFor="horaireMidi" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Heure du service du midi</label>
                                     <Select disabled={!dateReservation} value={heureReservationMidi} onValueChange={(uneValeur) => {setHeureReservationMidi(uneValeur); setHeureReservationSoir("")}} required>
-                                        <SelectTrigger id="horaireMidi" className="h-11 w-full  py-5 bg-background text-base md:text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                        <SelectTrigger id="horaireMidi" className="h-11 w-full py-5 bg-background text-base md:text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                             <SelectValue placeholder={"Créneau du midi"}/>
                                         </SelectTrigger>
                                         <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">                  

@@ -4,6 +4,7 @@
 import React, { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { ArrowRight, Flame } from "lucide-react"
+import { useRouter } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge"
 import { Separateur } from "../custom/separateur"
@@ -15,6 +16,7 @@ import Image from "next/image"
 export function PlatDuJour() {
     
     //Variable
+    const router = useRouter()
     const [estPc, setEstPC] = useState(false)
 
     //Lancement au chargement du composant
@@ -24,6 +26,11 @@ export function PlatDuJour() {
         window.addEventListener("resize", verificationEcran)
         return () => window.removeEventListener("resize", verificationEcran)
     })
+
+    //Handle de redirection 
+    const handleRedirectionLaCarte = () => {
+        router.push("/la-carte")
+    }
 
     return(
         <Section sectionClassName="bg-muted/50 border-t">
@@ -68,7 +75,7 @@ export function PlatDuJour() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 px-8 md:px-0">
-                            <Button size="lg" aria-label="Bouton pour voir notre carte" className="gap-2 h-12 px-24 text-base bg-primary text-background group/btn relative overflow-hidden transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] active:scale-95">
+                            <Button size="lg" onClick={handleRedirectionLaCarte} aria-label="Bouton pour voir notre carte" className="gap-2 h-12 px-24 text-base bg-primary text-background group/btn relative overflow-hidden transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] active:scale-95">
                                 Voir la carte
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"/>
                             </Button>
