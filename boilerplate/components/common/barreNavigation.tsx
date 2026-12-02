@@ -104,7 +104,7 @@ export function BarreNavigation(){
                                     </div>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
-                                    <AlertDialogAction className="rounded-xl py-4 px-4 h-9 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto active:scale-95">
+                                    <AlertDialogAction aria-label="Bouton pour continuer sur le site" className="rounded-xl py-4 px-4 h-9 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto active:scale-95">
                                         Compris, voir le site
                                     </AlertDialogAction>
                                 </AlertDialogFooter>

@@ -2,14 +2,22 @@
 import React, { Suspense } from "react"
 import { prisma } from "@/lib/prisma"
 import { CalendarCheck } from "lucide-react"
+import type { Metadata } from "next";
 
 import { AdministrationReservation } from "@/components/section/administrationReservation"
+
+//Metadata
+export const metadata: Metadata = {
+  title: "Administration – Gestion des réservations",
+  description: "Espace d'administration privé du restaurant L'Aromate.",
+  robots: { index: false, follow: false },
+};
 
 //Récupération
 async function ContenuReservations() {
 
     //Récupération des données
-    const reservations = await prisma.Reservations.findMany({
+    const reservations = await prisma.reservations.findMany({
         orderBy: { creneau: "asc" },
     })
 
@@ -39,7 +47,7 @@ function ChargementReservation() {
         <div className="w-full max-w-md p-8 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-sm text-center space-y-5">
             {/* Icône centrale */}
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary animate-pulse">
-                <CalendarCheck className="h-6 w-6" />
+                <CalendarCheck className="h-6 w-6" aria-hidden="true"/>
             </div>
 
             <div className="space-y-1.5">

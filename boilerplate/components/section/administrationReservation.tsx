@@ -65,10 +65,9 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
     }, [])
 
     //Récupère les réservations à venir
-    const joursReservationAVenir = aujourdhui
-    ? reservationLocal
-          .map((uneReservation) => parse(uneReservation.dateReservation, "dd/MM/yyyy", new Date()))
-          .filter((uneDate) => uneDate >= aujourdhui)
+    const joursReservationAVenir = aujourdhui ? reservationLocal
+        .map((uneReservation) => parse(uneReservation.dateReservation, "dd/MM/yyyy", new Date()))
+        .filter((uneDate) => uneDate >= aujourdhui)
     : []
 
     //Récupère les réservations passées
@@ -151,7 +150,7 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
                                     </div>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
-                                    <AlertDialogAction className="rounded-xl py-4 px-4 h-9 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto active:scale-95">
+                                    <AlertDialogAction aria-label="Bouton pour continuer sur l'interface admin" className="rounded-xl py-4 px-4 h-9 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto active:scale-95">
                                         Compris, voir le tableau de bord
                                     </AlertDialogAction>
                                 </AlertDialogFooter>
@@ -165,7 +164,7 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
             <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }} className="flex items-center pb-12 md:pb-16">
                 <div className="space-y-1">
                     <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight flex items-center gap-2">
-                        <LayoutDashboard className="hidden md:block w-8 h-8 text-primary"/>
+                        <LayoutDashboard className="hidden md:block w-8 h-8 text-primary" aria-hidden="true"/>
                         Tableau de bord des réservations de L'Aromate
                     </h1>
                     
@@ -274,28 +273,28 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
 
                                                 <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium text-foreground">
                                                     <span className="inline-flex items-center gap-1.5 bg-muted px-3 py-1 rounded-lg">
-                                                        <CalendarIcon className="w-4 h-4 text-primary"/>
+                                                        <CalendarIcon className="w-4 h-4 text-primary" aria-hidden="true"/>
                                                         {uneReservation.dateReservation}
                                                     </span>
 
                                                     <span className="inline-flex items-center gap-1.5 bg-muted px-3 py-1 rounded-lg">
-                                                        <Clock className="w-4 h-4 text-primary"/>
+                                                        <Clock className="w-4 h-4 text-primary" aria-hidden="true"/>
                                                         {uneReservation.service} {uneReservation.creneau}
                                                     </span>
 
                                                     <span className="inline-flex items-center gap-1.5 bg-muted px-3 py-1 rounded-lg">
-                                                        <Users className="w-4 h-4 text-primary"/>
+                                                        <Users className="w-4 h-4 text-primary" aria-hidden="true"/>
                                                         {uneReservation.nombrePersonnes} {uneReservation.nombrePersonnes > 1 ? "pers." : "per."}
                                                     </span>
                                                 </div>
 
                                                 <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                                                     <a href={`tel:${uneReservation.telephone}`} className="inline-flex items-center gap-1.5 hover:text-primary">
-                                                        <Phone className="w-3 h-3"/>
+                                                        <Phone className="w-3 h-3" aria-hidden="true"/>
                                                         {uneReservation.telephone}
                                                     </a>
                                                     <a href={`mailto:${uneReservation.email}`} className="inline-flex items-center gap-1.5 hover:text-primary">
-                                                        <Mail className="w-3 h-3"/>
+                                                        <Mail className="w-3 h-3" aria-hidden="true"/>
                                                         {uneReservation.email}
                                                     </a>
                                                 </div>
@@ -312,12 +311,12 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
                                                     <div className="flex flex-col justify-center items-center md:flex-row md:justify-end justify-end gap-2 pt-3">
                                                          
                                                         <Button type="button" size="sm" onClick={() => handleConfirmer(uneReservation.id)} className="h-10 px-6 text-sm overflow-hidden bg-emerald-800 hover:bg-emerald-900 text-white transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] active:scale-95 cursor-pointer">
-                                                            <Check className="w-3.5 h-3.5"/>
+                                                            <Check className="w-3.5 h-3.5" aria-hidden="true"/>
                                                             <span>Confirmer cette réservation</span>
                                                         </Button>
 
                                                         <Button type="button" variant="outline" size="sm" onClick={() => handleAnnuler(uneReservation.id)} className="h-10 px-6 text-sm overflow-hidden bg-red-800 hover:bg-red-900 text-white transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] border-0 active:scale-95 cursor-pointer">
-                                                            <X className="w-3.5 h-3.5"/>
+                                                            <X className="w-3.5 h-3.5" aria-hidden="true"/>
                                                             <span>Annuler cette réservation</span>
                                                         </Button>       
                                                     </div>
@@ -327,7 +326,7 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
                                                     
                                                     <div className="flex flex-col justify-center items-center md:flex-row md:justify-end justify-end gap-2 pt-3">
                                                         <Button type="button" variant="outline" size="sm" onClick={() => handleAnnuler(uneReservation.id)} className="h-10 px-6 text-sm overflow-hidden bg-red-800 hover:bg-red-900 text-white transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] border-0 active:scale-95 cursor-pointer">
-                                                            <X className="w-3.5 h-3.5"/>
+                                                            <X className="w-3.5 h-3.5" aria-hidden="true"/>
                                                             <span>Annuler cette réservation</span>
                                                         </Button>       
                                                     </div>
@@ -337,7 +336,7 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
                                                     
                                                     <div className="flex flex-col justify-center items-center md:flex-row md:justify-end justify-end gap-2 pt-3">
                                                         <Button type="button" size="sm" onClick={() => handleConfirmer(uneReservation.id)} className="h-10 px-6 text-sm overflow-hidden bg-emerald-800 hover:bg-emerald-900 text-white transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] active:scale-95 cursor-pointer">
-                                                            <Check className="w-3.5 h-3.5"/>
+                                                            <Check className="w-3.5 h-3.5" aria-hidden="true"/>
                                                             <span>Confirmer cette réservation</span>
                                                         </Button>      
                                                     </div>

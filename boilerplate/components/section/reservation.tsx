@@ -180,7 +180,7 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
             <motion.div initial={{ opacity: 0, y: -10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{once: true}} transition={{ duration: 0.4 }} className="text-center mx-auto mb-16 space-y-6 md:space-y-8 max-w-md sm:max-w-lg md:max-w-xl lg:max-w-3xl">
                 {/* Badge */}
                 <div className="inline-flex items-center mx-auto md:mx-0 w-fit gap-2 px-3 py-1 rounded-full border bg-background/50 text-xs font-medium text-muted-foreground shadow-sm">
-                    <CalendarDays className="w-3.5 h-3.5 text-primary"/>
+                    <CalendarDays className="w-3.5 h-3.5 text-primary" aria-hidden="true"/>
                     <span>Votre table</span>
                 </div>
 
@@ -206,7 +206,7 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center justify-center text-center py-12 space-y-4">
                         {/* Message envoyé */}
                         <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
-                            <CheckCircle className="w-8 h-8"/>
+                            <CheckCircle className="w-8 h-8" aria-hidden="true"/>
                         </div>
                         <h3 className="text-xl font-bold tracking-tight">Réservation envoyé !</h3>
                         <p className="text-sm text-muted-foreground max-w-lg leading-relaxed">C’est noté ! Votre table est pré-réservée. Nous vous attendons avec plaisir pour vous faire découvrir notre cuisine parfumée.</p>
@@ -217,24 +217,24 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                         {/* Nom et prénom */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Nom</label>
-                                <Input value={nom} onChange={(e) => setNom(e.target.value)} type="text" placeholder="Dupont" required className="h-10 bg-background text-sm"/>
+                                <label htmlFor="nom" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Nom</label>
+                                <Input autoComplete="family-name" id="nom" value={nom} onChange={(e) => setNom(e.target.value)} type="text" placeholder="Dupont" required className="h-10 bg-background text-base md:text-sm"/>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Prénom</label>
-                                <Input value={prenom} onChange={(e) => setPrenom(e.target.value)} type="text" placeholder="Jean" required className="h-10 bg-background text-sm"/>
+                                <label htmlFor="prenom" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Prénom</label>
+                                <Input autoComplete="given-name" id="prenom" value={prenom} onChange={(e) => setPrenom(e.target.value)} type="text" placeholder="Jean" required className="h-10 bg-background text-base md:text-sm"/>
                             </div>        
                         </div>
 
                         {/* Email et numéro de téléphone */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                            <div className="space-y-2">
-                                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Email</label>
-                                <Input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="jean.dupont@email.com" required className="h-10 bg-background text-sm"/>
+                                <label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Email</label>
+                                <Input autoComplete="email" inputMode="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="jean.dupont@email.com" required className="h-10 bg-background text-base md:text-sm"/>
                             </div>
                             <div className="space-y-2">
-                                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Numéro de téléphone</label>
-                                <Input value={telephone} onChange={(e) => setTelephone(e.target.value)} type="text" placeholder="06.00.00.00.00" required className="h-10 bg-background text-sm"/>
+                                <label htmlFor="telephone" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Numéro de téléphone</label>
+                                <Input autoComplete="tel" inputMode="tel" id="telephone" value={telephone} onChange={(e) => setTelephone(e.target.value)} type="text" placeholder="06.00.00.00.00" required className="h-10 bg-background text-base md:text-sm"/>
                             </div>        
                         </div>
 
@@ -265,16 +265,16 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                             <div className="grid sm:grid-cols-2 md:col-span-2 gap-4">
                                 {/* Horaire du midi */}
                                 <div className="space-y-1.5 flex-1">
-                                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Heure du service du midi</label>
+                                    <label htmlFor="horaireMidi" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Heure du service du midi</label>
                                     <Select disabled={!dateReservation} value={heureReservationMidi} onValueChange={(uneValeur) => {setHeureReservationMidi(uneValeur); setHeureReservationSoir("")}} required>
-                                        <SelectTrigger className="h-11 w-full  py-5 bg-background text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                        <SelectTrigger id="horaireMidi" className="h-11 w-full  py-5 bg-background text-base md:text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                             <SelectValue placeholder={"Créneau du midi"}/>
                                         </SelectTrigger>
                                         <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">                  
                                             {horairesDisponibles.midi.map((uneHoraire) => {
                                                 const estPrise = heuresPrisesJour.includes(uneHoraire)
                                                 return(
-                                                    <SelectItem key={uneHoraire} value={uneHoraire} disabled={estPrise} className="pointer-cursor disabled:opacity-40">
+                                                    <SelectItem key={uneHoraire} value={uneHoraire} disabled={estPrise} className="pointer-cursor disabled:opacity-40 text-base md:text-sm">
                                                         {uneHoraire}
                                                     </SelectItem>
                                                 )
@@ -285,16 +285,16 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
 
                                 {/* Horaire du soir */}
                                 <div className="space-y-1.5 flex-1">
-                                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Heure du service du soir</label>
+                                    <label htmlFor="horaireSoir" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Heure du service du soir</label>
                                     <Select disabled={!dateReservation} value={heureReservationSoir} onValueChange={(uneValeur) => {setHeureReservationSoir(uneValeur); setHeureReservationMidi("")}} required>
-                                        <SelectTrigger className="h-11 w-full  py-5 bg-background text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                        <SelectTrigger id="horaireSoir" className="h-11 w-full  py-5 bg-background text-base md:text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                             <SelectValue placeholder={"Créneau du soir"}/>
                                         </SelectTrigger>
                                         <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">   
                                             {horairesDisponibles.soir.map((uneHoraire) => {
                                                 const estPrise = heuresPrisesJour.includes(uneHoraire)
                                                 return(
-                                                    <SelectItem key={uneHoraire} value={uneHoraire} disabled={estPrise} className="pointer-cursor disabled:opacity-40">
+                                                    <SelectItem key={uneHoraire} value={uneHoraire} disabled={estPrise} className="pointer-cursor disabled:opacity-40 text-base md:text-sm">
                                                         {uneHoraire}
                                                     </SelectItem>
                                                 )
@@ -313,14 +313,14 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {/* Type d'événement */}
                         <div className="space-y-1.5 flex-1">
-                                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Type d'événement</label>
+                                <label htmlFor="typeEvenement" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Type d'événement</label>
                                 <Select value={typeEvenementSelectionner} onValueChange={handleChangeTypeEvenement} required>
-                                    <SelectTrigger className="h-11 w-full py-5 bg-background text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                    <SelectTrigger id="typeEvenement" className="h-11 w-full py-5 bg-background text-base md:text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                         <SelectValue placeholder="Choisir un type d'événement"/>
                                     </SelectTrigger>
                                     <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">
                                         {typesReservation.map((unTypeEvenement) => (
-                                            <SelectItem key={unTypeEvenement.label} value={unTypeEvenement.label}>
+                                            <SelectItem key={unTypeEvenement.label} value={unTypeEvenement.label} className="cursor-pointer text-base md:text-sm">
                                                 {unTypeEvenement.label.charAt(0).toUpperCase() + unTypeEvenement.label.slice(1)}
                                             </SelectItem>
                                         ))}
@@ -330,15 +330,15 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
                                 
                             {/* Nombre de personne */}
                             <div className="space-y-1.5 flex-1">
-                                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Nombre de personne</label>
+                                <label htmlFor="nombrePersonne" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Nombre de personne</label>
                                 <Select value={personnes} onValueChange={setPersonnes} disabled={typeEvenementSelectionner === "individuel"} required>
-                                    <SelectTrigger className="h-11 w-full py-5 bg-background text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                                    <SelectTrigger id="nombrePersonne" className="h-11 w-full py-5 bg-background text-base md:text-sm rounded-full border border-transparent shadow-none hover:bg-background hover:text-foreground focus:bg-background focus-visible:bg-background data-[state=open]:bg-background data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
                                         <SelectValue placeholder="Nombre de personnes"/>
                                     </SelectTrigger>
                                     <SelectContent position="popper" sideOffset={2} className="rounded-xl bg-background p-2">
                                         {Array.from({ length: 12 }, (_, i) => i + 1).map((unNombre) => (
-                                            <SelectItem key={unNombre} value={String(unNombre)} className="cursor-pointer">
-                                            {unNombre} {unNombre > 1 ? "personnes" : "personne"}
+                                            <SelectItem key={unNombre} value={String(unNombre)} className="cursor-pointer text-base md:text-sm">
+                                                {unNombre} {unNombre > 1 ? "personnes" : "personne"}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -348,13 +348,13 @@ export function Reservation({ creneauxOccupes = [] } : { creneauxOccupes?: Crene
 
                         {/* Message */}
                         <div className="space-y-2">
-                            <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies ou demande particulière.</label>
-                            <Textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Allergie aux fruits à coque, chaise haute, table au calme..." required className="min-h-[60px] bg-background resize-none text-sm"/>
+                            <label htmlFor="message" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Allergies ou demande particulière.</label>
+                            <Textarea id="message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Allergie aux fruits à coque, chaise haute, table au calme..." required className="min-h-[60px] bg-background resize-none text-base md:text-sm"/>
                         </div>
 
                         {/* Bouton */}
                         <div className="flex justify-center pt-2">
-                            <Button type="submit" className="w-auto px-8 h-11 gap-2 text-base group/btn active:scale-95 transition-all duration-200 shadow-sm cursor-pointer">
+                            <Button type="submit" aria-label="Bouton pour envoyer votre réservation" className="w-auto px-8 h-11 gap-2 text-base group/btn active:scale-95 transition-all duration-200 shadow-sm cursor-pointer">
                                 <span>Envoyer la réservation</span>
                                 <Send className="w-4 h-4 transition-transform duration-200 ease-out" /> 
                             </Button>

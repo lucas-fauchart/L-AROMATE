@@ -39,34 +39,35 @@ const histoireAromate = [
 
 //Composant
 export function HistoireAromate() {
-    //Variable
-    const [estPc, setEstPC] = useState(false);
 
-    //Lancement au chargement du composant
-    useEffect(() => {
-        const verificationEcran = () => setEstPC(window.innerWidth >= 768);
-        verificationEcran();
-        window.addEventListener("resize", verificationEcran);
-        return () => window.removeEventListener("resize", verificationEcran);
-    }, []); 
+  //Variable
+  const [estPc, setEstPC] = useState(false);
 
-    return (
-        <Section sectionClassName="pb-16 md:pb-24 pt-0 md:pt-0" containerClassName="space-y-12 md:space-y-16">
-                {histoireAromate.map((uneHistoireAromate, index) => (
-                    <motion.article key={estPc ? uneHistoireAromate.histoirePC : uneHistoireAromate.histoireMobile} initial={estPc ? { opacity: 0, x: -20 } : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: 0.1 }} className={`space-y-6 leading-relaxed`}>
-                        {/* Titre */}
-                        <h2 className="text-xl sm:text-2xl font-bold text-foreground">
-                            {uneHistoireAromate.titre}
-                        </h2>
-                        {/* Paragraphes */}
-                        <p className="text-sm md:text-base text-foreground/60 leading-relaxed">
-                            {uneHistoireAromate.paragraphe1}
-                        </p>
-                        <p className="text-sm md:text-base text-foreground/60 leading-relaxed">
-                            {uneHistoireAromate.paragraphe2}
-                        </p>
-                    </motion.article>
-                ))}
-        </Section>
-    );
+  //Lancement au chargement du composant
+  useEffect(() => {
+    const verificationEcran = () => setEstPC(window.innerWidth >= 768);
+    verificationEcran();
+    window.addEventListener("resize", verificationEcran);
+    return () => window.removeEventListener("resize", verificationEcran);
+  }, []); 
+
+  return (
+    <Section sectionClassName="pb-16 md:pb-24 pt-0 md:pt-0" containerClassName="space-y-12 md:space-y-16">
+      {histoireAromate.map((uneHistoireAromate, index) => (
+        <motion.article key={estPc ? uneHistoireAromate.histoirePC : uneHistoireAromate.histoireMobile} initial={estPc ? { opacity: 0, x: -20 } : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: 0.1 }} className={`space-y-6 leading-relaxed`}>
+          {/* Titre */}
+          <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+            {uneHistoireAromate.titre}
+          </h2>
+          {/* Paragraphes */}
+          <p className="text-sm md:text-base text-foreground/60 leading-relaxed">
+            {uneHistoireAromate.paragraphe1}
+          </p>
+          <p className="text-sm md:text-base text-foreground/60 leading-relaxed">
+            {uneHistoireAromate.paragraphe2}
+          </p>
+        </motion.article>
+      ))}
+    </Section>
+  );
 }

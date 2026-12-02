@@ -2,12 +2,19 @@
 import { prisma } from "@/lib/prisma"
 import { Suspense } from "react"
 import { Utensils } from "lucide-react"
+import type { Metadata } from "next";
 
 import { Reservation } from "@/components/section/reservation"
 
+//Metadata
+export const metadata: Metadata = {
+  title: "Réserver une table",
+  description: "Réservez votre table en ligne à L'Aromate à Perpignan pour le service du midi ou du soir. Choisissez votre date, votre créneau et le nombre de convives.",
+};
+
 async function ContenuReservations() {
 
-    const reservationsActives = await prisma.Reservations.findMany({
+    const reservationsActives = await prisma.reservations.findMany({
         where: {
             statut: {not: "annulee"}, 
         },
@@ -35,7 +42,7 @@ function ChargementFormulaireReservation() {
         <div className="w-full max-w-md p-8 rounded-2xl border bg-card/60 backdrop-blur-sm shadow-sm text-center space-y-5">
             
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary animate-pulse">
-                <Utensils className="h-6 w-6" />
+                <Utensils className="h-6 w-6" aria-hidden="true"/>
             </div>
 
             <div className="space-y-1.5">

@@ -25,7 +25,7 @@ export function ScrollRotation({children, className}: ScrollRotationProps) {
 
     return (
         <div ref={conteneurRef} className={cn("w-full flex justify-center", className)} >
-            <motion.div style={{ rotate: rotation }}>
+            <motion.div style={{ rotate: rotation }} className="will-change-transform transform-gpu">
                 {children}
             </motion.div>
         </div>

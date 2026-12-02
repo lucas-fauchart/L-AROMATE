@@ -3,6 +3,7 @@
 //Importation
 import { motion } from "framer-motion";
 import { ChefHat, ConciergeBell, Wine } from "lucide-react";
+import Image from "next/image";
 
 import { Section } from "@/components/custom/section";
 import { Card, CardContent } from "@/components/ui/card";
@@ -66,15 +67,15 @@ export function EquipeAromate() {
                             {/* Carte */}
                             <Card className="py-0 mb-0 h-full rounded-3xl border bg-background shadow-sm hover:border-primary/50 transition-colors overflow-hidden flex flex-col select-none">
                                 {/* Image */}
-                                <div className="relative w-full aspect-[4/3] overflow-hidden bg-muted">
-                                    <motion.img whileTap={{ scale: 1.05 }} src={unEquipierAromate.image} alt={unEquipierAromate.alt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"/>
-                                </div>
+                                <motion.div whileTap={{ scale: 1.05 }} className="relative w-full aspect-[4/3] overflow-hidden bg-muted">
+                                    <Image src={unEquipierAromate.image} alt={unEquipierAromate.alt} fill className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"/>
+                                </motion.div>
 
                                 <CardContent className="p-6 space-y-3 flex-1">
                                     {/* Titre */}
                                     <div className="flex gap-2 items-center">
                                         <span className="text-primary">
-                                            <Icone className="w-5 h-5" />
+                                            <Icone className="w-5 h-5" aria-hidden="true"/>
                                         </span>
                                         <h2 className="text-xl font-bold text-foreground">
                                             {unEquipierAromate.titre}

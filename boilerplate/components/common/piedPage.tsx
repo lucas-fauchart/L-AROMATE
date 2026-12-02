@@ -120,7 +120,7 @@ export function PiedPage() {
                                         title={unReseauSocial.nom}
                                         className="text-muted-foreground transition-all hover:text-foreground duration-200 hover:scale-110 active:scale-95 ease-out cursor-pointer"
                                     >
-                                        <unReseauSocial.Icone className="h-5 w-5" />
+                                        <unReseauSocial.Icone className="h-5 w-5" aria-hidden="true" />
                                     </a>
                                 ) : null
                             )}
