@@ -1,47 +1,53 @@
 "use client"
 
 //Importation
-import React, { useEffect, useState } from "react"
+import React from "react"
 import { motion } from "framer-motion"
 
 import { Separateur } from "../custom/separateur"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { Card, CardContent } from "../ui/card"
 import { Section } from "../custom/section"
+import Image from "next/image"
 
 //Données
 const familleSaveurAromate = [
     {
         nom: "Famille Herbacée",
         note: "Fraîche et Végétale",
-        description: "Persil, cerfeuil, ciboulette, basilic, menthe, thym : des notes vertes et delicates qui apportent de la fraîcheur à nous entrées et jus.",
-        image: "/images/vrac/herbaceesVrac.jpg"
+        description: "Persil, cerfeuil, ciboulette, basilic, menthe, thym : des notes vertes et délicates qui apportent de la fraîcheur à nos entrées et jus.",
+        image: "/images/vrac/herbaceesVrac.jpg",
+        alt: "Assortiment d'herbes aromatiques fraîches en vrac : basilic, menthe, persil, ciboulette et thym."
     },
     {
         nom: "Famille Florale",
         note: "Délicate et Aromatique",
-        description: "Lavande, sureau, capucine, bourrache, violette : des parfumssubtils qui signent nos création sucrées et infusions.",
-        image: "/images/vrac/floralesVrac.jpg"
+        description: "Lavande, sureau, capucine, bourrache, violette : des parfums subtils qui signent nos créations sucrées et infusions.",
+        image: "/images/vrac/floralesVrac.jpg",
+        alt: "Fleurs comestibles et aromatiques séchées ou fraîches comme la lavande, la capucine et la violette."
     },
     {
         nom: "Famille Agrumes",
         note: "Vive et Acidulée",
-        description: "Citron jaune/vert, bergamote, orange, pamplemouse : des zeste et jus frais qui rêveillent nos entrées marines et nos désserts.",
-        image: "/images/vrac/agrumesVrac.jpg"
+        description: "Citron jaune/vert, bergamote, orange, pamplemousse : des zestes et jus frais qui réveillent nos entrées marines et nos desserts.",
+        image: "/images/vrac/agrumesVrac.jpg",
+        alt: "Sélection d'agrumes frais coupés et zestés : citron jaune, citron vert, orange et bergamote."
     },
     {
-        nom: "Famille Boissée",
-        note: "Chaud et Rustique",
+        nom: "Famille Boisée",
+        note: "Chaude et Rustique",
         description: "Cannelle, sarriette, genièvre, marjolaine, romarin, laurier : des arômes profonds de garrigue et de sous-bois parfaits pour nos viandes rôties et sauces mijotées.",
-        image: "/images/vrac/boiseesVrac.jpg"
+        image: "/images/vrac/boiseesVrac.jpg",
+        alt: "Plantes et aromates boisés de garrigue en vrac : branches de romarin, feuilles de laurier, bâtons de cannelle et baies de genièvre."
     },
     {
-        nom: "Famille Epicée",
+        nom: "Famille Épicée",
         note: "Intense et Relevée",
-        description: "Piment de Cayenne, sariette, baie de Timur, piment d'espelette : une chaleur maîtrisée et parfumée qui donne du caractère à nos plats signatures.",
-        image: "/images/vrac/epiceesVrac.jpg"
+        description: "Piment de Cayenne, sarriette, baie de Timur, piment d'Espelette : une chaleur maîtrisée et parfumée qui donne du caractère à nos plats signatures.",
+        image: "/images/vrac/epiceesVrac.jpg",
+        alt: "Mélange d'épices et piments en vrac : piment d'Espelette, piment de Cayenne et baies de Timur."
     },
-]
+];
 
 //Composant
 export function CarrouselAromate() {
@@ -64,9 +70,9 @@ export function CarrouselAromate() {
                                 <CarouselItem key={index} className="pl-4 basis-[100%] sm:basis-1/2 lg:basis-1/3">
                                     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.1 }} className="h-full p-1">
                                         <Card className="h-full rounded-3xl border bg-background shadow-sm hover:border-primary/50 transition-colors overflow/hidden p-0 flex flex-col select-none group">
-                                            <div className="relative w-full h-48 overflow-hidden bg-muted">
-                                                <motion.img whileTap={{ scale: 1.05 }} src={uneFamilleSaveurAromate.image} alt={uneFamilleSaveurAromate.nom} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"/>
-                                            </div>
+                                            <motion.div whileTap={{ scale: 1.05 }} className="relative w-full h-48 overflow-hidden bg-muted">
+                                                <Image src={uneFamilleSaveurAromate.image} alt={uneFamilleSaveurAromate.alt} fill className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"/>
+                                            </motion.div>
 
                                             <CardContent className="p-6 space-y-3 flex-1">
                                                 <div className="space-y-1">
@@ -92,9 +98,9 @@ export function CarrouselAromate() {
                         
                         {/* Bouton carrousel */}
                         <div className="hidden md:flex items-center justify-between gap-6 pt-4 mx-4">
-                            <CarouselPrevious className="static translate-y-0 active:scale-95"/>
+                            <CarouselPrevious className="static translate-y-0 active:scale-95" aria-label="Flèche gauche du carrousel"/>
                             <Separateur className="w-full h-0.5 border-dashed bg-muted"/>
-                            <CarouselNext className="static translate-y-0 active:scale-95"/>
+                            <CarouselNext className="static translate-y-0 active:scale-95" aria-label="Flèche droite du carrousel"/>
                         </div>
                     </Carousel>
                 </motion.div>

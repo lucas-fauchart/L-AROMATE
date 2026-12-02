@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separateur } from "../custom/separateur"
 import { Button } from "@/components/ui/button"
 import { Section } from "@/components/custom/section"
+import Image from "next/image"
 
 //Composant
 export function PlatDuJour() {
@@ -28,14 +29,14 @@ export function PlatDuJour() {
         <Section sectionClassName="bg-muted/50 border-t">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8 lg:gap-16 items-center">
                     <motion.div initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once:true }} transition={{ duration: 0.5 }} className="order-1 md:order-2">
-                        <div className="relative aspect-[4/3] rounded-4xl w-full overflow-hidden shadow-2xl">
-                            <motion.img whileTap={{ scale: 1.05 }} src={"/images/platDuJour/pouletPimentCayenne.png"} alt="Poulet au piment de cayenne avec riz, poivre noir et ciboulette." className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"/>
-
+                        <motion.div whileTap={{ scale: 1.05 }} className="relative aspect-[4/3] rounded-4xl w-full overflow-hidden shadow-2xl"> 
+                            <Image src={"/images/platDuJour/pouletPimentCayenne.png"} fill alt="Poulet au piment de cayenne avec riz, poivre noir et ciboulette." className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out"/>
+                            
                             <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm border border-border flex items-center gap-1.5 pointer-events-none">
-                                <Flame className="w-3.5 h-3.5 text-primary"/>
+                                <Flame className="w-3.5 h-3.5 text-primary" aria-hidden="true"/>
                                 <span>Epicé & Savoureux</span>
                             </div>
-                        </div>
+                        </motion.div>
                     </motion.div>
 
                     <motion.div key={estPc ? "img-pc" : "img-mobile"} initial={ estPc ? { opacity: 0, x: -20} : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }} className="flex flex-col text-center order-2 md:order-1 space-y-6">
@@ -67,7 +68,7 @@ export function PlatDuJour() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 px-8 md:px-0">
-                            <Button size="lg" className="gap-2 h-12 px-24 text-base bg-primary text-background group/btn relative overflow-hidden transition-all duration-300 hover:bg-background/90 active:scale-95">
+                            <Button size="lg" aria-label="Bouton pour voir notre carte" className="gap-2 h-12 px-24 text-base bg-primary text-background group/btn relative overflow-hidden transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] active:scale-95">
                                 Voir la carte
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"/>
                             </Button>

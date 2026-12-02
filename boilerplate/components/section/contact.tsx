@@ -45,7 +45,7 @@ export function Contact() {
 
                 {/* Badge */}
                 <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{duration: 0.4, delay: 0.2, ease: "easeOut" }} className="inline-flex items-center mx-auto md:mx-0 w-fit gap-2 px-3 py-1 rounded-full border bg-background/50 text-xs font-medium text-muted-foreground shadow-sm">
-                    <ConciergeBell className="w-3.5 h-3.5 text-primary"/>
+                    <ConciergeBell className="w-3.5 h-3.5 text-primary" aria-hidden="true"/>
                     <span>A votre écoute</span>
                 </motion.div>
 
@@ -76,7 +76,7 @@ export function Contact() {
                             <Card className="relative w-full py-6 flex flex-col justifu-between border bg-card text-card-foreground shadow-none hover:shadow-sm transition-all duration-300 hover:border-primary/40 rounded-2xl overflow-hidden">
                                 <CardHeader className="px-6">
                                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 transition-colors group-hover:bg-primary group-hover:text-primary-foreground duration-300">
-                                        <Icone className="w-5 h-5"/>
+                                        <Icone className="w-5 h-5" aria-hidden="true"/>
                                     </div>
                                     <CardTitle className="text-lg font-bold tracking-tight text-foreground">
                                         {uneInfoCoordonnees.titre}
