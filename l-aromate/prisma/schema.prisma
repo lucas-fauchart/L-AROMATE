@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Reservations {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  nom String
+  prenom String
+  email String
+  telephone String
+  dateReservation String
+  service String
+  creneau String
+  typeEvenement String
+  nombrePersonnes Int
+  message String?
+  statut String @default("En attente")
+  createdAt DateTime @default(now())
+}
