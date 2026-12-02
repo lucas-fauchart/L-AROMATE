@@ -352,35 +352,37 @@ export function AdministrationReservation({ reservations }: { reservations: Rese
             </div>
 
             {/* Cartes */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-10">
-                <motion.div key={estPc ? "carte1-pc" : "carte1-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                        Table réservées
-                    </span>
+            <div className="overflow-x-hidden">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-10">
+                    <motion.div key={estPc ? "carte1-pc" : "carte1-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
+                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                            Table réservées
+                        </span>
 
-                    <p className="text-3xl font-extrabold text-foreground mt-1">{totalReservations}</p>
-                </motion.div>
+                        <p className="text-3xl font-extrabold text-foreground mt-1">{totalReservations}</p>
+                    </motion.div>
 
-                <motion.div key={estPc ? "carte2-pc" : "carte2-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                        Nombre de persones prévus
-                    </span>
-                    <p className="text-3xl font-extrabold text-foreground mt-1">{totalNombrePersonne}</p>
-                </motion.div>
+                    <motion.div key={estPc ? "carte2-pc" : "carte2-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
+                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                            Nombre de persones prévus
+                        </span>
+                        <p className="text-3xl font-extrabold text-foreground mt-1">{totalNombrePersonne}</p>
+                    </motion.div>
 
-                <motion.div key={estPc ? "carte3-pc" : "carte3-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                        Service du midi
-                    </span>
-                    <p className="text-3xl font-extrabold text-foreground mt-1">{nombreServiceMidi}</p>
-                </motion.div>
+                    <motion.div key={estPc ? "carte3-pc" : "carte3-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
+                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                            Service du midi
+                        </span>
+                        <p className="text-3xl font-extrabold text-foreground mt-1">{nombreServiceMidi}</p>
+                    </motion.div>
 
-                <motion.div key={estPc ? "carte4-pc" : "carte4-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                        Service du soir
-                    </span>
-                    <p className="text-3xl font-extrabold text-foreground mt-1">{nombreServiceSoir}</p>
-                </motion.div>
+                    <motion.div key={estPc ? "carte4-pc" : "carte4-mobile"} initial={ estPc ? { opacity: 0, y: 20} : { opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }} className="p-5 rounded-2xl bg-card border border-border shadow-sm">
+                        <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                            Service du soir
+                        </span>
+                        <p className="text-3xl font-extrabold text-foreground mt-1">{nombreServiceSoir}</p>
+                    </motion.div>
+                </div>
             </div>
         </Section>   
     )

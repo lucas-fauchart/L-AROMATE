@@ -22,6 +22,10 @@ export function Introduction() {
         router.push("/reservation")
     }
 
+    const handleRedirectionLaCarte = () => {
+        router.push("/la-carte")
+    }
+
     return(
         <Section sectionClassName="min-h-[calc(100vh-64px)] py-16 overflow-hidden bg-background flex items-center" containerClassName="flex flex-col md:flex-row items-center justify-center md:gap-8 lg:gap-16">
            
@@ -50,7 +54,7 @@ export function Introduction() {
                     <Button onClick={handleRedirectionReservation} aria-label="Bouton pour réserver une table" size="lg" className="gap-2 h-12 px-6 text-base group/btn relative overflow-hidden transition-all duration-300 horver:shadow-[0_0_20px_rgba(var(--primary), 0.30)] active:scale-95">
                         Réserver une table
                     </Button>
-                    <Button  size="lg" variant="outline" className="h-12 px-6 text-base active:scale-95" aria-label="Bouton pour voir notre carte">
+                    <Button onClick={handleRedirectionLaCarte}  size="lg" variant="outline" className="h-12 px-6 text-base active:scale-95" aria-label="Bouton pour voir notre carte">
                         Voir la carte
                     </Button>
                 </motion.div>
